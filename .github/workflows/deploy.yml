@@ -1,0 +1,22 @@
+name: Deploy to Azure
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Azure Login
+        uses: azure/login@v2
+        with:
+          creds: ${{ secrets.AZURE_CREDENTIALS }}
+
+      - name: Deploy Bicep
+        run: |
+          az deployment group create -g ${{ secrets.AZURE_RG }} -f infra/main.bicep -p prefix='codiebyheart'
+      # Further steps: build/push images and create Container Apps (or use az containerapp create)

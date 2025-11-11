@@ -1,0 +1,32 @@
+name: Build Images
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+
+      - name: Build web-api image
+        run: |
+          cd apps/web-api
+          npm install
+          npm run build
+          # build and push container image (left as placeholder)
+          echo "Build web-api artifact - add image build/push steps"
+
+      - name: Build worker image
+        run: |
+          cd apps/worker
+          npm install
+          echo "Build worker artifact - add image build/push steps"

@@ -1,0 +1,11 @@
+{
+  "name": "codiebyheart-worker",
+  "version": "0.1.0",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "@azure/service-bus": "^7.10.0",
+    "dotenv": "^16.0.0"
+  }
+}
